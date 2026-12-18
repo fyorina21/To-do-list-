@@ -80,6 +80,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   List<Task> tasks = [];
 
+  // Add a new task
   void openAddTaskScreen() async {
 
     final newTask = await Navigator.push<Map<String, String>>(
@@ -102,12 +103,58 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  // Edit an existing task
+  void editTask(int index) async {
+
+    final updatedTask = await Navigator.push<Map<String, String>>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => AddTaskScreen(
+          title: tasks[index].title,
+          description: tasks[index].description,
+          priority: tasks[index].priority,
+        ),
+      ),
+    );
+
+    if (updatedTask != null) {
+      setState(() {
+        tasks[index].title = updatedTask['title']!;
+        tasks[index].description = updatedTask['description']!;
+        tasks[index].priority = updatedTask['priority']!;
+      });
+    }
+  }
+
+  // Delete a task and allow undo
   void deleteTask(int index) {
+
+    Task deletedTask = tasks[index];
+
     setState(() {
       tasks.removeAt(index);
     });
+
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: const Text('Task deleted'),
+
+        action: SnackBarAction(
+          label: 'UNDO',
+
+          onPressed: () {
+            setState(() {
+              tasks.insert(index.clamp(0, tasks.length), deletedTask);
+            });
+          },
+        ),
+      ),
+    );
   }
 
+  // Mark a task as completed
   void markTask(int index, bool value) {
     setState(() {
       tasks[index].isCompleted = value;
@@ -172,7 +219,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                       decoration: BoxDecoration(
                         color: tasks[index].isCompleted
-                            ? Colors.green.withOpacity(0.1)
+                            ? Colors.green.withValues(alpha: 0.1)
                             : Theme.of(context).cardColor,
 
                         borderRadius: BorderRadius.circular(10),
@@ -202,15 +249,34 @@ class _HomeScreenState extends State<HomeScreen> {
                           '${tasks[index].description} | ${tasks[index].priority}',
                         ),
 
-                        trailing: IconButton(
-                          icon: const Icon(
-                            Icons.delete,
-                            color: Colors.red,
-                          ),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
 
-                          onPressed: () {
-                            deleteTask(index);
-                          },
+                            // Edit button
+                            IconButton(
+                              icon: const Icon(
+                                Icons.edit,
+                                color: Colors.blue,
+                              ),
+
+                              onPressed: () {
+                                editTask(index);
+                              },
+                            ),
+
+                            // Delete button
+                            IconButton(
+                              icon: const Icon(
+                                Icons.delete,
+                                color: Colors.red,
+                              ),
+
+                              onPressed: () {
+                                deleteTask(index);
+                              },
+                            ),
+                          ],
                         ),
                       ),
                     ),

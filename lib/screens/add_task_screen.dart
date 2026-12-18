@@ -2,7 +2,16 @@
 import 'package:flutter/material.dart';
 
 class AddTaskScreen extends StatefulWidget {
-  const AddTaskScreen({super.key});
+  final String? title;
+  final String? description;
+  final String? priority;
+
+  const AddTaskScreen({
+    super.key,
+    this.title,
+    this.description,
+    this.priority,
+  });
 
   @override
   State<AddTaskScreen> createState() {
@@ -12,10 +21,25 @@ class AddTaskScreen extends StatefulWidget {
 
 class _AddTaskScreenState extends State<AddTaskScreen> {
 
-  TextEditingController titleController = TextEditingController();
-  TextEditingController descriptionController = TextEditingController();
+  late TextEditingController titleController;
+  late TextEditingController descriptionController;
 
   String priority = 'Medium';
+
+  @override
+  void initState() {
+    super.initState();
+
+    titleController = TextEditingController(
+      text: widget.title ?? '',
+    );
+
+    descriptionController = TextEditingController(
+      text: widget.description ?? '',
+    );
+
+    priority = widget.priority ?? 'Medium';
+  }
 
   @override
   void dispose() {
@@ -28,7 +52,9 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Add New Task'),
+        title: Text(
+          widget.title == null ? 'Add New Task' : 'Edit Task',
+        ),
       ),
 
       body: Padding(
@@ -86,8 +112,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
 
               child: ElevatedButton(
                 onPressed: () {
-                  if (titleController.text.isNotEmpty) {
-
+                  if (titleController.text.trim().isNotEmpty) {
                     Navigator.pop(
                       context,
                       {
@@ -96,11 +121,12 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                         'priority': priority,
                       },
                     );
-
                   }
                 },
 
-                child: const Text('Save Task'),
+                child: Text(
+                  widget.title == null ? 'Save Task' : 'Update Task',
+                ),
               ),
             ),
           ],
