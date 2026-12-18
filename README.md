@@ -1,17 +1,25 @@
-# todo_list
+# To-Do List App
 
-A new Flutter project.
+A simple two-screen To-Do List application built using Flutter.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Add new tasks
+- Add task descriptions
+- Set task priority (Low, Medium, High)
+- Mark tasks as completed
+- Delete tasks
+- Switch between light and dark themes
+- Simple animations
 
-A few resources to get you started if this is your first Flutter project:
+## Technologies Used
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Flutter
+- Dart
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## How to Run
+
+1. Clone the repository.
+2. Open the project in VS Code.
+3. Run `flutter pub get`.
+4. Run `flutter run`.
